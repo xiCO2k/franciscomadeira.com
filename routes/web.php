@@ -13,6 +13,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/feed', FeedController::class)->name('feed');
 Route::get('/given-talks', GivenTalksController::class)->name('given-talks');
+Route::get('/_preview', fn () => response()->json([
+    'branch' => getenv('LARAVEL_CLOUD_ENV_BRANCH') ?: null,
+    'environment' => getenv('LARAVEL_CLOUD_ENV_NAME') ?: null,
+    'commit' => getenv('LARAVEL_CLOUD_COMMIT_SHA') ?: null,
+    'deployment' => getenv('LARAVEL_CLOUD_DEPLOY') ?: null,
+]))->name('preview');
 Route::get('/strip/appcast.rss', StripAppcastController::class)->name('strip.appcast');
 Route::get('/strip/Strip-{release:version}.zip', [StripReleaseAssetController::class, 'archive'])
     ->where('release', '[0-9]+\.[0-9]+\.[0-9]+')
